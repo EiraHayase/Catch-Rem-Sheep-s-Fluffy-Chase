@@ -1,95 +1,77 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catch Rem! 🐺 Sheep's Fluffy Chase</title>
 
-  <!-- Cute rounded Google Fonts: Fredoka for big playful titles, Nunito for body text -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-
-  <!-- ============================================= -->
-  <!-- MAIN GAME CARD                                 -->
-  <!-- Everything lives inside this rounded card so   -->
-  <!-- it looks good centered on any screen size.     -->
-  <!-- ============================================= -->
   <div class="game-card">
-
-    <!-- ---------- HEADER: Title + Stats ---------- -->
     <header class="game-header">
-      <h1 class="title">Catch Rem! <span class="title-sub">Sheep's Fluffy Chase</span></h1>
+      <h1 class="title">
+        Catch Rem! <span class="title-sub">Sheep's Fluffy Chase</span>
+      </h1>
 
       <div class="stats-bar">
-        <div class="stat-pill">
-          ⏱️ <span id="timeLeft">30</span>s
-        </div>
-        <div class="stat-pill">
-          🤗 Hugs: <span id="score">0</span>
-        </div>
-        <div class="stat-pill">
-          🏆 Best: <span id="highScore">0</span>
-        </div>
+        <div class="stat-pill">⏱️ <span id="timeLeft">30</span>s</div>
+        <div class="stat-pill">🤗 Hugs: <span id="score">0</span></div>
+        <div class="stat-pill">🏆 Best: <span id="highScore">0</span></div>
       </div>
     </header>
 
-    <!-- ---------- GAME AREA ---------- -->
-    <!-- This is the "world" where the sheep chases Rem. -->
     <div id="gameArea" class="game-area">
-
-      <!-- Floating clouds (purely decorative, animated in CSS) -->
       <div class="cloud cloud-1">☁️</div>
       <div class="cloud cloud-2">☁️</div>
       <div class="cloud cloud-3">☁️</div>
 
-      <!-- The player character -->
       <div id="sheep" class="character sheep">🐑</div>
-
-      <!-- The runaway wolf -->
       <div id="wolf" class="character wolf">🐺</div>
 
-      <!-- Little message bubble that pops up on a successful hug -->
       <div id="hugMessage" class="hug-message hidden">
         <div class="hug-line">🐺 "Meeeeh... You caught me!"</div>
         <div class="hug-line big">🐑❤️🐺</div>
         <div class="hug-line">Hug successful!</div>
       </div>
 
-      <!-- Start screen overlay -->
+      <!-- Start screen -->
       <div id="startOverlay" class="overlay">
         <div class="overlay-box">
           <p class="overlay-emoji">🐑💨🐺</p>
           <h2>Ready to chase Rem?</h2>
-          <p class="overlay-text">Use Arrow Keys / WASD (or the joystick on mobile) to catch the fluffy wolf!</p>
+          <p class="overlay-text">
+            Use Arrow Keys / WASD (or the joystick on mobile) to catch the fluffy wolf!
+          </p>
           <button id="startBtn" class="btn btn-primary">Start Game</button>
         </div>
       </div>
 
-      <!-- Game over overlay -->
+      <!-- Results -->
       <div id="gameOverOverlay" class="overlay hidden">
         <div class="overlay-box">
           <p class="overlay-emoji">🎉🐑🐺🎉</p>
           <h2>Game Over!</h2>
-          <p class="overlay-text">You hugged Rem <span id="finalScore">0</span> times!</p>
+          <p class="overlay-text">
+            You hugged Rem <span id="finalScore">0</span> times!
+          </p>
           <button id="restartBtn" class="btn btn-primary">Play Again</button>
         </div>
       </div>
 
-      <!-- Grass strip at the bottom of the game world -->
       <div class="grass"></div>
     </div>
 
-    <!-- ---------- VIRTUAL JOYSTICK (for touch/mobile devices) ---------- -->
+    <!-- Mobile controls -->
     <div id="joystickZone" class="joystick-zone">
       <div id="joystickBase" class="joystick-base">
         <div id="joystickStick" class="joystick-stick"></div>
       </div>
     </div>
-
   </div>
 
   <script src="script.js"></script>
